@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع الإدراك المشترك | Shared Cognition Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            transition: direction 0.3s ease, text-align 0.3s ease;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #0052D4, #65C7F7, #9CECFB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .flow-step {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -31px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #65C7F7;
+            border: 3px solid #0052D4;
+        }
+        body[data-lang="ar"] .text-english {
+            display: none;
+        }
+        body[data-lang="en"] .text-arabic {
+            display: none;
+        }
+        body[data-lang="en"] {
+            direction: ltr;
+            text-align: left;
+        }
+        body[data-lang="ar"] {
+            direction: rtl;
+            text-align: right;
+        }
+        .header-nav-link {
+            text-align: center;
+            display: inline-block;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">
+                <span class="gradient-text text-arabic">مشروع الإدراك المشترك</span>
+                <span class="gradient-text text-english">Shared Cognition Project</span>
+            </h1>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-6 space-x-reverse text-sm ml-4">
+                    <a href="#challenge" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">التحدي</span><br><span class="text-english">Challenge</span>
+                    </a>
+                    <a href="#solution" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الحل</span><br><span class="text-english">Solution</span>
+                    </a>
+                    <a href="#market" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">السوق</span><br><span class="text-english">Market</span>
+                    </a>
+                    <a href="#vision" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الرؤية</span><br><span class="text-english">Vision</span>
+                    </a>
+                    <a href="#feasibility" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">التنفيذ</span><br><span class="text-english">Feasibility</span>
+                    </a>
+                    <a href="#ethics" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الأخلاقيات</span><br><span class="text-english">Ethics</span>
+                    </a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الخارطة</span><br><span class="text-english">Roadmap</span>
+                    </a>
+                    <a href="#team" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الفريق</span><br><span class="text-english">Team</span>
+                    </a>
+                    <a href="#investment" class="text-gray-600 hover:text-blue-600 header-nav-link">
+                        <span class="text-arabic">الاستثمار</span><br><span class="text-english">Investment</span>
+                    </a>
+                </div>
+                <div class="flex space-x-2">
+                    <button id="lang-ar-btn" class="px-3 py-1 rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">عربي</button>
+                    <button id="lang-en-btn" class="px-3 py-1 rounded-md text-gray-700 bg-gray-200 hover:bg-gray-300 transition">English</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="text-center my-12 md:my-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">
+                <span class="text-arabic">ريادة وطنية في تقنيات الإدراك والذكاء الاصطناعي</span>
+                <span class="text-english">National Leadership in Cognition & AI Technologies</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                <span class="text-arabic">نحن نطلق مشروع "الإدراك المشترك" كاستثمار استراتيجي لبناء جسر آمن ودقيق بين العقل البشري والذكاء الاصطناعي، بهدف تعزيز القدرات البشرية وتحقيق التفوق التكنولوجي والريادة الوطنية في عصر الاقتصاد المعرفي الجديد.</span>
+                <span class="text-english">We are launching the "Shared Cognition" project as a strategic investment to build a secure and precise bridge between the human mind and Artificial Intelligence, aiming to enhance human capabilities and achieve technological superiority and national leadership in the new knowledge economy era.</span>
+            </p>
+        </section>
+
+        <section id="challenge" class="my-16 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">التحدي الحالي: معضلة الدقة مقابل الأمان</span>
+                <span class="text-english text-lg">The Current Challenge: Accuracy vs. Safety Dilemma</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+                <span class="text-arabic">تقنيات قراءة إشارات الدماغ الحالية تضعنا أمام خيار صعب بين الدقة العالية التي تأتي بمخاطر، والأمان الذي يحد من الدقة. مشروعنا يتخطى هذه المعضلة بتقنية فريدة.</span>
+                <span class="text-english">Current brain signal reading technologies present a difficult choice between high accuracy that comes with risks, and safety that limits precision. Our project overcomes this dilemma with a unique technology.</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-red-500">
+                    <h4 class="text-2xl font-bold mb-3">
+                        <span class="text-arabic">التقنيات المتوغلة (Invasive)</span>
+                        <span class="text-english text-base">Invasive Technologies</span>
+                    </h4>
+                    <p class="text-gray-700 mb-4">
+                        <span class="text-arabic">تتطلب زراعة شرائح جراحياً داخل الدماغ.</span>
+                        <span class="text-english">Require surgical implantation of chips inside the brain.</span>
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <span class="text-green-500 text-2xl ml-2 text-arabic">✓</span> <span class="text-arabic">دقة عالية جداً في قراءة الإشارات.</span>
+                            <span class="text-green-500 text-2xl mr-2 text-english">✓</span> <span class="text-english text-sm">Very high accuracy in reading signals.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-red-500 text-2xl ml-2 text-arabic">✗</span> <span class="text-arabic">خطورة جراحية عالية ومخاطر صحية.</span>
+                            <span class="text-red-500 text-2xl mr-2 text-english">✗</span> <span class="text-english text-sm">High surgical risks and health hazards.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-red-500 text-2xl ml-2 text-arabic">✗</span> <span class="text-arabic">تكلفة باهظة وتطبيق محدود جداً.</span>
+                            <span class="text-red-500 text-2xl mr-2 text-english">✗</span> <span class="text-english text-sm">Very high cost and extremely limited application.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-500">
+                    <h4 class="text-2xl font-bold mb-3">
+                        <span class="text-arabic">التقنيات غير المتوغلة (Non-Invasive)</span>
+                        <span class="text-english text-base">Non-Invasive Technologies</span>
+                    </h4>
+                    <p class="text-gray-700 mb-4">
+                        <span class="text-arabic">تستخدم أجهزة استشعار خارجية مثل قبعات EEG.</span>
+                        <span class="text-english">Utilize external sensors like EEG caps.</span>
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <span class="text-green-500 text-2xl ml-2 text-arabic">✓</span> <span class="text-arabic">آمنة تماماً ولا تتطلب جراحة.</span>
+                            <span class="text-green-500 text-2xl mr-2 text-english">✓</span> <span class="text-english text-sm">Completely safe, no surgery required.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 text-2xl ml-2 text-arabic">✓</span> <span class="text-arabic">منخفضة التكلفة ومتاحة للاستخدام الواسع.</span>
+                            <span class="text-green-500 text-2xl mr-2 text-english">✓</span> <span class="text-english text-sm">Low cost and widely accessible for use.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-red-500 text-2xl ml-2 text-arabic">✗</span> <span class="text-arabic">دقة منخفضة بسبب الضوضاء وتشتت الإشارة.</span>
+                            <span class="text-red-500 text-2xl mr-2 text-english">✗</span> <span class="text-english text-sm">Lower accuracy due to noise and signal scattering.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">حلّنا المبتكر: نظارات الإدراك المشترك الذكية (المرحلة الأولى: تعزيز الذاكرة)</span>
+                <span class="text-english text-lg">Our Innovative Solution: Smart Shared Cognition Glasses (Phase 1: Memory Enhancement)</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">نقدم في المرحلة الأولى حلاً عملياً يجمع بين الأمان والدقة عبر نظارات ذكية متطورة وتطبيق مرافق. تهدف هذه النظارات إلى مساعدة المستخدمين في **تذكر المهام، تلخيص الأحداث، وامدادهم بذاكرة إدراكية مساعدة**، مستفيدة من أحدث التطورات العلمية لتنقية وفهم الإشارات العصبية. ستوفر هذه النظارات قيمة فورية لمرضى الزهايمر والأشخاص الذين يعانون من ضعف الذاكرة اليومي، وستكون بمثابة رافد مالي لدعم مشروع 'الإدراك المشترك' الأكبر.</span>
+                <span class="text-english">In Phase 1, we offer a practical solution combining safety and precision through advanced smart glasses and an accompanying application. These glasses aim to assist users in **remembering tasks, summarizing events, and providing them with cognitive memory aid**, leveraging the latest scientific advancements to purify and interpret neural signals. These glasses will provide immediate value to Alzheimer's patients and individuals experiencing daily memory issues, serving as a financial engine to support the larger 'Shared Cognition' project.</span>
+            </p>
+            <div class="bg-white rounded-lg shadow-xl p-8">
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8 md:space-x-reverse">
+                    <div class="flow-step text-center p-4">
+                        <div class="text-5xl mb-3">👓</div>
+                        <h5 class="text-xl font-bold">
+                            <span class="text-arabic">1. جمع البيانات المتكامل</span>
+                            <span class="text-english text-base">1. Integrated Data Collection</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="text-arabic">تلتقط النظارات بيانات الفيديو والصوت والإشارات العصبية (EEG) بدقة متناهية، مستفيدة من التطورات في المستشعرات المدمجة:</span><br>
+                            <span class="text-english">The glasses precisely capture video, audio, and neural (EEG) signals, leveraging advancements in integrated sensors:</span>
+                        </p>
+                        <ul class="list-disc pr-4 text-gray-600 text-sm">
+                            <li><span class="text-arabic">**كاميرات مصغرة عالية الدقة:** لالتقاط تدفقات فيديو غنية بالتفاصيل في الوقت الفعلي.</span><br><span class="text-english">**Miniature High-Resolution Cameras:** For capturing rich, real-time video streams.</span></li>
+                            <li><span class="text-arabic">**مصفوفات ميكروفونات متعددة الاتجاهات:** لتسجيل صوت عالي الجودة مع إلغاء فعال للضوضاء المحيطة.</span><br><span class="text-english">**Omnidirectional Microphone Arrays:** For high-quality audio recording with effective ambient noise cancellation.</span></li>
+                            <li><span class="text-arabic">**مستشعرات EEG دقيقة ومدمجة:** لجمع الإشارات العصبية غير المتوغلة بفعالية.</span><br><span class="text-english">**Precise, Integrated EEG Sensors:** For effectively collecting non-invasive neural signals.</span></li>
+                            <li><span class="text-arabic">**وحدات معالجة الإشارة المدمجة:** لمعالجة البيانات الأولية بكفاءة على الجهاز نفسه قبل الإرسال.</span><br><span class="text-english">**Integrated Signal Processing Units:** For efficient on-device primary data processing before transmission.</span></li>
+                        </ul>
+                    </div>
+                    <div class="text-4xl text-blue-400 hidden md:block">→</div>
+                    <div class="text-4xl text-blue-400 md:hidden">↓</div>
+                    <div class="flow-step text-center p-4">
+                        <div class="text-5xl mb-3">🧠</div>
+                        <h5 class="text-xl font-bold">
+                            <span class="text-arabic">2. الذكاء الاصطناعي المتقدم</span>
+                            <span class="text-english text-base">2. Advanced Artificial Intelligence</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="text-arabic">يقوم "مهندس الصوت" بتنقية الإشارات المعقدة و"المترجم الكوني" بدمجها وفهم الإدراك العميق، بالاعتماد على أحدث نماذج التعلم العميق والذكاء الاصطناعي متعدد الوسائط. في هذه المرحلة، يركز الذكاء الاصطناعي على تحليل السياق لمساعدة الذاكرة وتلخيص المهام بفعالية.</span>
+                            <span class="text-english">"Sound Engineer" purifies complex signals, and "Universal Translator" integrates and deeply understands cognition, leveraging the latest deep learning and multimodal AI models. In this phase, AI focuses on contextual analysis to effectively aid memory and summarize tasks.</span>
+                        </p>
+                    </div>
+                    <div class="text-4xl text-blue-400 hidden md:block">→</div>
+                     <div class="text-4xl text-blue-400 md:hidden">↓</div>
+                    <div class="flow-step text-center p-4">
+                        <div class="text-5xl mb-3">💡</div>
+                        <h5 class="text-xl font-bold">
+                            <span class="text-arabic">3. الإدراك البشري الفائق</span>
+                            <span class="text-english text-base">3. Enhanced Human Cognition</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="text-arabic">نحصل على فهم دقيق للنوايا والإدراك، مما يتيح تفاعلاً سلساً وتعزيزاً للقدرات، مدعوماً ببيانات تدريبية غنية بما في ذلك البيانات المتوغلة المتاحة أخلاقياً من شركائنا البحثيين. في هذه المرحلة، يتركز الاستفادة على تزويد المستخدمين بذاكرة إدراكية مساعدة فورية.</span>
+                            <span class="text-english">We gain precise understanding of intentions and cognition, enabling seamless interaction and capability enhancement, supported by rich training data including ethically sourced invasive data from research partners. In this phase, the focus is on providing users with immediate cognitive memory aid.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Unique Features of Our Glasses -->
+                <div class="mt-12 bg-blue-50 rounded-lg shadow-inner p-8 text-center max-w-4xl mx-auto">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                        <span class="text-arabic">ما يميز نظاراتنا: تفوق على المنتجات والتطبيقات الأخرى</span>
+                        <span class="text-english text-lg text-blue-700">What Sets Our Glasses Apart: Superiority Over Other Products & Applications</span>
+                    </h4>
+                    <ul class="list-disc pr-6 space-y-2 text-blue-700 text-lg text-right">
+                        <li>
+                            <span class="text-arabic">**الإدراك السياقي التلقائي (Automatic Contextual Cognition):** على عكس التطبيقات التي تتطلب إدخالاً يدوياً، تقوم نظاراتنا تلقائياً بتحليل وتسجيل ما يراه ويسمعه المستخدم في الوقت الفعلي (الفيديو والصوت)، ودمجها مع الإشارات العصبية، لتقديم ملخصات وتذكيرات ذات صلة فورياً دون جهد من المستخدم.</span>
+                            <span class="text-english">**Automatic Contextual Cognition:** Unlike apps requiring manual input, our glasses automatically analyze and record what the user sees and hears in real-time (video and audio), integrating it with neural signals, to provide instant, relevant summaries and reminders without user effort.</span>
+                        </li>
+                        <li>
+                            <span class="text-arabic">**دمج بيانات الدماغ (EEG-Enhanced Understanding):** نحن الوحيدون الذين ندمج مستشعرات EEG غير المتوغلة لفهم الحالة المعرفية للمستخدم. هذا يسمح للنظارة بتقديم مساعدة أكثر دقة وتخصيصاً، بناءً على مستوى التركيز أو التوتر أو الارتباك الذي قد يختبره المستخدم، مما يتجاوز قدرات أي نظارة ذكية أو تطبيق عادي.</span>
+                            <span class="text-english">**EEG-Enhanced Understanding:** We uniquely integrate non-invasive EEG sensors to understand the user's cognitive state. This allows the glasses to provide more accurate and personalized assistance, based on the user's focus, stress, or confusion levels, surpassing the capabilities of any other smart glasses or typical app.</span>
+                        </li>
+                        <li>
+                            <span class="text-arabic">**الذاكرة الإدراكية الممتدة (Extended Cognitive Memory):** لا تقتصر النظارة على التذكيرات البسيطة، بل تبني 'ذاكرة إدراكية ممتدة' للمستخدم، حيث يمكنها تلخيص اجتماعات كاملة، تذكر أسماء الأشخاص الذين قابلهم المستخدم للتو، أو حتى استعادة تفاصيل حدث شاهده المستخدم قبل أيام، كل ذلك بناءً على السياق المسجل والتحليل الذكي.</span>
+                            <span class="text-english">**Extended Cognitive Memory:** The glasses go beyond simple reminders, building an 'extended cognitive memory' for the user. They can summarize entire meetings, recall names of people just met, or even retrieve details of an event observed days ago, all based on recorded context and intelligent analysis.</span>
+                        </li>
+                        <li>
+                            <span class="text-arabic">**التكيف والتعلم الشخصي (Adaptive & Personalized Learning):** تتعلم النظارة وتتكيف مع أنماط الذاكرة والإدراك الخاصة بكل مستخدم بمرور الوقت، مما يجعل المساعدة أكثر فعالية وشخصية، وهو ما لا يمكن للتطبيقات أو النظارات الذكية العامة تحقيقه.</span>
+                            <span class="text-english">**Adaptive & Personalized Learning:** The glasses learn and adapt to each user's unique memory and cognitive patterns over time, making assistance more effective and personalized—a feat general apps or smart glasses cannot achieve.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-center text-gray-700 max-w-3xl mx-auto mt-8">
+                <span class="text-arabic">هذه النظارات ليست مجرد منتج، بل هي **البوابة التكنولوجية الأولى** ومصدر التمويل المستدام الذي سيمكننا من جمع البيانات اللازمة وتطوير الخوارزميات التي ستقودنا إلى تحقيق الرؤية الأكبر لـ 'الإدراك المشترك'.</span>
+                <span class="text-english">These glasses are not just a product, but they are the **first technological gateway** and a sustainable funding source that will enable us to collect the necessary data and develop the algorithms that will lead us to achieve the grander vision of 'Shared Cognition'.</span>
+            </p>
+        </section>
+
+        <section id="market" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-12">
+                <span class="text-arabic">فرصة السوق والضرورة الاستراتيجية الوطنية</span>
+                <span class="text-english text-lg">Market Opportunity & National Strategic Imperative</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">يشهد سوق واجهات الدماغ والحاسوب نمواً متسارعاً. مشروعنا في وضع فريد لقيادة هذا النمو، خاصة في القطاعات غير الطبية. **الأهم، أننا سنبدأ بمنتج ذي سوق واسع وحاجة ماسة:** نظارات وتطبيق لمساعدة الذاكرة وتلخيص المهام، مما يخلق قيمة سوقية فورية ويدعم المشروع الأكبر.</span>
+                <span class="text-english">The Brain-Computer Interface (BCI) market is experiencing rapid growth. Our project is uniquely positioned to lead this growth, especially in non-medical sectors. **Crucially, we will begin with a product addressing a wide and urgent market need:** glasses and an beautiful application for memory assistance and task summarization, creating immediate market value and supporting the larger project.</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">
+                        <span class="text-arabic">النمو المتوقع لسوق واجهات الدماغ والحاسوب (بالمليار دولار)</span>
+                        <span class="text-english text-base">Projected BCI Market Growth (USD Billion)</span>
+                    </h4>
+                    <div class="chart-container">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4">
+                        <span class="text-arabic">يتوقع أن يصل حجم السوق إلى 10.65 مليار دولار بحلول عام 2033 بمعدل نمو سنوي مركب قدره 17.9%، مما يمثل فرصة استثمارية هائلة.</span>
+                        <span class="text-english">Market size is projected to reach $10.65 billion by 2033, with a CAGR of 17.9%, representing a massive investment opportunity.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">
+                        <span class="text-arabic">سوق منتج المرحلة الأولى: مساعدة الذاكرة (الزهايمر والنسيان اليومي)</span>
+                        <span class="text-english text-base">Phase 1 Product Market: Memory Aid (Alzheimer's & Daily Forgetfulness)</span>
+                    </h4>
+                    <p class="text-gray-700 mb-4 text-sm">
+                        <span class="text-arabic">**مرضى الزهايمر والخرف: الأثر الاجتماعي والإنساني:** وفقاً لمنظمة الصحة العالمية، يعاني **أكثر من 55 مليون شخص حول العالم** حالياً من الخرف، ومرض الزهايمر هو السبب الأكثر شيوعاً. من المتوقع أن يرتفع هذا العدد بشكل كبير إلى **78 مليون بحلول عام 2030 وإلى 139 مليون بحلول عام 2050**. ستقدم نظاراتنا دعماً حيوياً لهم ولمقدمي الرعاية، مما يحسن من جودة حياتهم واستقلاليتهم، ويقلل من العبء العاطفي والمالي على العائلات والمجتمعات. هذا ليس مجرد سوق، بل هو **استثمار في الكرامة الإنسانية وجودة الحياة**.</span><br>
+                        <span class="text-english">**Alzheimer's & Dementia Patients: Social & Human Impact:** According to the WHO, **over 55 million people worldwide** currently live with dementia, with Alzheimer's being the most common cause. This number is projected to dramatically rise to **78 million by 2030 and 139 million by 2050**. Our glasses will offer vital support to them and their caregivers, improving their quality of life and independence, and reducing the emotional and financial burden on families and communities. This is not just a market, it's an **investment in human dignity and quality of life**.</span>
+                    </p>
+                     <p class="text-gray-700 mb-4 text-sm">
+                        <span class="text-arabic">**الأفراد العاديون (تحدي النسيان اليومي):** في عالم اليوم المشبع بالمعلومات، يعاني عدد كبير من الأشخاص الأصحاء من مشاكل النسيان اليومي، تشتت الانتباه، وتعدد المهام. ستوفر نظاراتنا أداة قوية لتعزيز الذاكرة الشخصية، تنظيم المهام بكفاءة، وتسهيل التذكر الفوري للمعلومات الهامة، مما يمكنهم من **إدارة حياتهم اليومية بكفاءة أكبر، وتقليل التوتر الناتج عن النسيان المتكرر**. هذا السوق يشمل ملايين المستخدمين المحتملين على مستوى العالم الذين يبحثون عن تعزيز لقدراتهم المعرفية.</span><br>
+                        <span class="text-english">**General Public (Daily Forgetfulness Challenge):** In today's information-saturated world, a large number of healthy individuals experience daily memory lapses, attention deficits, and multitasking challenges. Our glasses will provide them with a powerful tool for personal memory enhancement, efficient task organization, and instant recall of important information, enabling them to **manage their daily lives more efficiently and reduce stress from frequent forgetfulness**. This market includes millions of potential users globally seeking to augment their cognitive abilities.</span>
+                    </p>
+                    <p class="text-center text-sm text-gray-600 mt-4">
+                        <span class="text-arabic">سوق ضخم يتزايد باستمرار يوفر فرصة فورية لتحقيق الإيرادات، مع أثر اجتماعي واقتصادي كبير.</span>
+                        <span class="text-english">A constantly growing, massive market providing an immediate revenue opportunity, with significant social and economic impact.</span>
+                    </p>
+                </div>
+            </div>
+             <div class="mt-12 bg-blue-50 rounded-lg shadow-inner p-8 text-center max-w-4xl mx-auto">
+                <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    <span class="text-arabic">الضرورة الوطنية: قيادة المستقبل</span>
+                    <span class="text-english text-lg text-blue-700">National Imperative: Leading the Future</span>
+                </h4>
+                <p class="text-blue-700 text-lg">
+                    <span class="text-arabic">مشروع "الإدراك المشترك" هو استثمار مباشر في تحقيق أهداف الرؤى الوطنية للدول العربية. سيعزز المشروع **السيادة التكنولوجية**، يدفع عجلة **التنويع الاقتصادي**، يخلق **وظائف المستقبل ذات القيمة العالية** لكوادرنا الوطنية، ويضع دولتنا في طليعة **الابتكار العالمي والتنافسية الاستراتيجية**.</span>
+                    <span class="text-english">The "Shared Cognition" project is a direct investment in achieving the goals of Arab nations' national visions. It will enhance **technological sovereignty**, drive **economic diversification**, create **high-value future jobs** for our national cadres, and position our nation at the forefront of **global innovation and strategic competitiveness**.</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="vision" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">الرؤية الكبرى: سحابة الإدراك المشترك - خارطة طريق للتميز البشري</span>
+                <span class="text-english text-lg">The Grand Vision: Shared Cognition Cloud - A Roadmap for Human Excellence</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">نحن نبتكر منصة "سحابة الإدراك المشترك" كبنية تحتية معرفية جماعية. لن تقتصر على النخبة، بل ستكون متاحة للجميع للمساهمة والاستفادة، مما يتيح لنا رسم "خارطة طريق للتميز البشري" وتعزيز القدرات المعرفية للمجتمع ككل. **هذه الرؤية الكبرى سيتم تمويلها وتوسيعها بشكل مستدام من الأرباح المحققة من منتج المرحلة الأولى: نظارات وتطبيق مساعدة الذاكرة الذكية، والتي ستكون بمثابة الوقود الحيوي الذي يغذي البحث والتطوير الضروري للوصول إلى المستويات الأكثر تقدماً من الإدراك المشترك.**</span>
+                <span class="text-english">We are innovating the "Shared Cognition Cloud" platform as a collective cognitive infrastructure. It will not be limited to an elite, but will be accessible to all for contribution and benefit, allowing us to map a "roadmap for human excellence" and enhance the cognitive capabilities of society as a whole. **This grand vision will be sustainably funded and expanded by the profits generated from the Phase 1 product: smart memory aid glasses and application, which will serve as the vital fuel feeding the necessary research and development to reach the most advanced levels of Shared Cognition.**</span>
+            </p>
+            <div class="bg-white rounded-lg shadow-xl p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="flow-step p-4">
+                        <div class="text-5xl mb-4">📊</div>
+                        <h5 class="text-lg font-bold">
+                            <span class="text-arabic">جمع البيانات الشامل</span>
+                            <span class="text-english text-base">Comprehensive Data Collection</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="arabic">نسجل إشارات الدماغ من الأفراد المتميزين في مجالاتهم، وبالتوازي، نتيح الفرصة لمشاركة بيانات من المجتمع الأوسع، مما يثري قاعدة المعرفة.</span>
+                            <span class="english">We record brain signals from distinguished individuals in their fields, and concurrently, allow data sharing from the broader community, enriching the knowledge base.</span>
+                        </p>
+                    </div>
+                    <div class="flow-step p-4">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h5 class="text-lg font-bold">
+                            <span class="text-arabic">تحليل الذكاء الاصطناعي العميق</span>
+                            <span class="text-english text-base">Deep AI Analysis</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="arabic">خوارزميات الذكاء الاصطناعي المتقدمة تحلل هذه البيانات الضخمة لتحديد الأنماط العصبية المرتبطة بالإبداع، الأداء الفائق، وحل المشكلات المعقدة.</span>
+                            <span class="english">Advanced AI algorithms analyze this vast data to identify neural patterns associated with creativity, superior performance, and complex problem-solving.</span>
+                        </p>
+                    </div>
+                    <div class="flow-step p-4">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h5 class="text-lg font-bold">
+                            <span class="text-arabic">تعزيز القدرات وتوطين المعرفة</span>
+                            <span class="text-english text-base">Capability Enhancement & Knowledge Localization</span>
+                        </h5>
+                        <p class="text-gray-600 text-sm">
+                            <span class="arabic">نستخدم هذه المعرفة المكتشفة لإنشاء برامج ونماذج تعمل على "حقن المهارات" و"تسريع التعلم"، مما يعزز القدرات المعرفية للمواطنين ويساهم في توطين أحدث المعارف.</span>
+                            <span class="english">We use this acquired knowledge to create programs and models that "inject skills" and "accelerate learning," enhancing citizens' cognitive abilities and contributing to the localization of cutting-edge knowledge.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feasibility" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">الأسس العلمية وإمكانية التنفيذ: ليس خيالاً، بل حقيقة قابلة للتحقيق</span>
+                <span class="text-english text-lg">Scientific Foundations & Feasibility: Not a Fantasy, But an Achievable Reality</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">يعتمد مشروع "الإدراك المشترك" على التقدمات الهائلة والملموسة في علوم الأعصاب والذكاء الاصطناعي وهندسة الأجهزة، مما يؤكد على جدواه التقنية وقابليته للتنفيذ في الوقت الراهن ورؤيته التطورية المستقبلية.</span>
+                <span class="text-english">The "Shared Cognition" project relies on massive and tangible advancements in neuroscience, AI, and hardware engineering, confirming its technical viability and and feasibility today, and its future developmental vision.</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">تقدمات علوم الأعصاب (EEG و fNIRS)</span>
+                        <span class="text-english text-base">Advancements in Neuroscience (EEG & fNIRS)</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="text-arabic">تطورات كبيرة في أساليب تسجيل إشارات الدماغ غير المتوغلة (**مثل أنظمة EEG عالية الكثافة (HD-EEG) من شركات مثل g.tec و Neuroscan**)، وتقنيات **التصوير الطيفي للأشعة تحت الحمراء القريبة الوظيفي (fNIRS) القابلة للارتداء**. هذه التقنيات توفر دقة مكانية وزمنية محسّنة وتسهل التقاط بيانات النشاط الدماغي في بيئات واقعية، **مما يجعلها مثالية لدمجها في نظاراتنا الذكية لمساعدة الذاكرة وجمع البيانات الأولية لمشروع الإدراك المشترك الأكبر**.</span>
+                        <span class="text-english">Significant progress in non-invasive brain signal recording methods (**e.g., high-density EEG (HD-EEG) systems from companies like g.tec and Neuroscan**), and **wearable functional near-infrared spectroscopy (fNIRS)**. These technologies provide enhanced spatial and temporal resolution and facilitate brain activity data capture in real-world environments, **making them ideal for integration into our smart memory aid glasses and for initial data collection for the larger Shared Cognition project**.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">ثورة الذكاء الاصطناعي (نماذج متعددة الوسائط وتكيفية)</span>
+                        <span class="text-english text-base">AI Revolution (Multimodal & Adaptive Models)</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="text-arabic">نضج نماذج **التعلم العميق (Deep Learning)** و**الشبكات العصبية** القادرة على معالجة البيانات متعددة الوسائط (فيديو، صوت، إشارات عصبية) واستخلاص الأنماط المعقدة بدقة غير مسبوقة (على غرار قدرات **نماذج اللغة الكبيرة متعددة الوسائط مثل Gemini و GPT-4** في فهم السياق والنوايا المعقدة). **هذه القدرات هي العمود الفقري لـ 'المترجم الكوني' في نظاراتنا لتقديم تلخيص وتذكير سياقي دقيق، وهي ضرورية لتطوير 'سحابة الإدراك المشترك'**. كما أن **الذكاء الاصطناعي التكيفي (Adaptive AI)** يتيح بناء نماذج شخصية تتعلم الأنماط العصبية الفريدة لكل فرد، مما يعزز التخصيص والدقة.</span>
+                        <span class="english">Maturity of **Deep Learning** models and **neural networks** capable of processing multimodal data (video, audio, neural signals) and extracting complex patterns with unprecedented accuracy (e.g., capabilities of **multimodal large language models like Gemini and GPT-4** in understanding complex context and intent). **These capabilities form the backbone of the 'Universal Translator' in our glasses, providing precise contextual summarization and reminders, and are essential for developing the 'Shared Cognition Cloud'**. **Adaptive AI** also enables building personalized models that learn each individual's unique neural patterns, enhancing customization and precision.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">تصغير الأجهزة الذكية (مستشعرات MEMS)</span>
+                        <span class="text-english text-base">Miniaturization of Smart Devices (MEMS Sensors)</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="text-arabic">التقدم في تكنولوجيا المستشعرات الدقيقة (**MEMS Sensors**)، الدوائر الإلكترونية منخفضة الطاقة، وتصميم الأجهزة القابلة للارتداء (Wearables) يجعل تطوير **نظارات ذكية مريحة وفعالة مثل نظاراتنا** أمراً ممكناً حالياً. هذا يشمل دمج التقنيات بفعالية في تصميمات مدمجة وخفيفة الوزن دون التضحية بالأداء، **مما يضمن سهولة استخدام المنتج الأولي وقابليته للإنتاج على نطاق واسع**.</span>
+                        <span class="text-english">Advancements in micro-sensor technology (**MEMS Sensors**), low-power electronics, and wearable device design make developing **comfortable and effective smart glasses like ours** currently feasible. This includes effectively integrating technologies into compact, lightweight designs without sacrificing performance, **ensuring the initial product's ease of use and mass manufacturability**.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">تقنيات دمج البيانات المتقدمة</span>
+                        <span class="text-english text-base">Advanced Data Fusion Techniques</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">تتوفر اليوم تقنيات متطورة لدمج البيانات من مصادر مختلفة (مثل: **خوارزميات الانصهار الإحصائي (Statistical Fusion Algorithms)**، و**المرشحات التكيفية (Adaptive Filters)**، و**الشبكات العصبية المتعددة الوسائط**) وتوحيدها لتحقيق فهم شامل ومتماسك للإدراك البشري، متجاوزين حدود كل مصدر على حدة ومحسنين جودة الإشارة الكلية. **هذه التقنيات أساسية لتحقيق الدقة في نظاراتنا، ولبناء قاعدة بيانات قوية لسحابة الإدراك المشترك.**</span>
+                        <span class="english">Today, sophisticated techniques are available to fuse data from various sources (e.g., **Statistical Fusion Algorithms**, **Adaptive Filters**, and **Multimodal Neural Networks**) and unify them for a comprehensive and coherent understanding of human cognition, surpassing the limitations of each individual source and improving overall signal quality. **These techniques are crucial for achieving accuracy in our glasses and for building a robust database for the Shared Cognition Cloud.**</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">إمكانية التدريب بالبيانات المتوغلة</span>
+                        <span class="text-english text-base">Feasibility of Training with Invasive Data</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">من خلال الشراكات البحثية الأخلاقية، يمكننا الاستفادة من البيانات العصبية المتوغلة عالية الدقة المتاحة (من أبحاث ومبادرات مثل **BrainGate و Neuralink**) لتدريب نماذج الذكاء الاصطناعي لدينا، مما يرفع من دقة أنظمتنا غير المتوغلة إلى مستويات تقارب الدقة المتوغلة، دون الحاجة لتدخل جراحي على المستخدم النهائي. **هذه البيانات ستكون محورية ليس فقط لتحسين دقة النظارات الأولية، بل أيضاً لتمهيد الطريق للمراحل الأكثر تقدماً من الإدراك المشترك**.</span>
+                        <span class="english">Through ethical research partnerships, we can leverage available high-fidelity invasive neural data (from research and initiatives like **BrainGate and Neuralink**) to train our AI models, elevating the accuracy of our non-invasive systems to near-invasive levels, without requiring surgical intervention for the end-user. **This data will be pivotal not only for enhancing the accuracy of the initial glasses but also for paving the way for more advanced phases of Shared Cognition**.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">التواصل ثنائي الاتجاه غير التوغلي</span>
+                        <span class="text-english text-base">Bidirectional Non-Invasive Communication</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">الأبحاث في **التحفيز المغناطيسي عبر الجمجمة (TMS) المصغر** و**التحفيز بالموجات فوق الصوتية المركزة (FUS)** تظهر إمكانية "الكتابة" إلى الدماغ بشكل آمن وغير توغلي. هذه التقنيات، في أشكالها القابلة للتطبيق العملي، يمكن أن تتيح تعزيز التعلم، تعديل الحالات الإدراكية، وتوفير تغذية راجعة عصبية دقيقة (Neurofeedback) موجهة. **هذه هي الركيزة التكنولوجية المستقبلية التي تبرر رؤيتنا الكبرى للإدراك المشترك، ويتم البحث فيها وتطويرها بالتوازي مع منتج المرحلة الأولى**.</span>
+                        <span class="english">Research in **miniaturized Transcranial Magnetic Stimulation (TMS)** and **Focused Ultrasound Stimulation (FUS)** demonstrates the potential for safely and non-invasively "writing" to the brain. These techniques, in their practically applicable forms, could enable enhanced learning, modulation of cognitive states, and precise neurofeedback. **This is the future technological pillar justifying our grand vision for Shared Cognition, and is being researched and developed in parallel with the Phase 1 product**.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">النمذجة والتوأم الرقمي للدماغ</span>
+                        <span class="text-english text-base">Brain Modeling & Digital Twin</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">يُعد مفهوم **التوأم الرقمي (Digital Twin)** للدماغ مجالاً بحثياً نشطاً في علم الأعصاب الحسابي (Computational Neuroscience). بناء نماذج حاسوبية فائقة التعقيد تحاكي نشاط الدماغ (مدعومة بمبادرات مثل **مشروع Brain Initiative**) سيمكن من فهم عميق وتخصيص لا نهائي لتطبيقات الإدراك المشترك، واختبار التدخلات الافتراضية. **هذا المستوى من النمذجة هو الذي سيفتح آفاق "حقن المهارات" وتسريع التعلم الذي نسعى إليه في الرؤية الكبرى، وتستفيد النظارة الأولية من هذه النماذج الأولية في التخصيص**.</span>
+                        <span class="english">The concept of a **Digital Twin** for the brain is an active research area in Computational Neuroscience. Building highly complex computational models that simulate brain activity (supported by initiatives like the **Brain Initiative project**) will enable deep understanding and infinite customization for Shared Cognition applications, and allow for virtual intervention testing. **This level of modeling is what will unlock the "skill injection" and accelerated learning we aim for in the grand vision, and the initial glasses benefit from these early models in personalization**.</span>
+                    </p>
+                </div>
+            </div>
+             <div class="mt-12 bg-blue-50 rounded-lg shadow-inner p-8 text-center max-w-4xl mx-auto">
+                <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    <span class="text-arabic">الخلاصة: فرصة علمية وتكنولوجية فريدة</span>
+                    <span class="text-english text-lg text-blue-700">Conclusion: A Unique Scientific & Technological Opportunity</span>
+                </h4>
+                <p class="text-blue-700 text-lg">
+                    <span class="text-arabic">إن مشروع الإدراك المشترك يستند إلى قاعدة علمية راسخة وتطورات تقنية حالية، مما يجعله ليس فقط رؤية طموحة، بل مشروعاً يمكن تحويله إلى حقيقة ملموسة بنجاح، ويوفر فرصة فريدة للريادة في هذا المجال الواعد.</span>
+                    <span class="text-english">The Shared Cognition project is built upon a solid scientific foundation and current technological advancements, making it not just an ambitious vision, but a project that can be successfully transformed into a tangible reality, offering a unique opportunity for leadership in this promising field.</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="ethics" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">الأخلاقيات والحوكمة: التزامنا بالخصوصية والأمان</span>
+                <span class="text-english text-lg">Ethics & Governance: Our Commitment to Privacy & Security</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">إدراكاً لحساسية البيانات العصبية، يلتزم مشروع "الإدراك المشترك" بأعلى معايير الأخلاقيات والخصوصية والأمن لضمان الثقة والامتثال.</span>
+                <span class="text-english">Recognizing the sensitivity of neural data, the "Shared Cognition" project adheres to the highest standards of ethics, privacy, and security to ensure trust and compliance.</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">الخصوصية بالصميم</span>
+                        <span class="text-english text-base">Privacy by Design</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="text-arabic">تصميم الأنظمة بآليات لحماية البيانات منذ البداية، مع تشفير قوي وإخفاء هوية المستخدمين.</span>
+                        <span class="text-english">Systems designed with built-in data protection mechanisms from the start, including strong encryption and user anonymization.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">أمن البيانات الصارم</span>
+                        <span class="text-english text-base">Strict Data Security</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">تطبيق بروتوكولات أمنية متقدمة لحماية "سحابة الإدراك المشترك" من الوصول غير المصرح به.</span>
+                        <span class="english">Implementing advanced security protocols to protect the "Shared Cognition Cloud" from unauthorized access.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">الذكاء الاصطناعي الشفاف</span>
+                        <span class="text-english text-base">Transparent AI</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">ضمان قابلية تفسير وتتبع خوارزميات الذكاء الاصطناعي، بما يتماشى مع أفضل الممارسات الدولية.</span>
+                        <span class="english">Ensuring interpretability and traceability of AI algorithms, in line with international best practices.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">الامتثال التنظيمي</span>
+                        <span class="text-english text-base">Regulatory Compliance</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">الالتزام الصارم باللوائح والقوانين المحلية والدولية المتعلقة بخصوصية البيانات وحمايتها.</span>
+                        <span class="english">Strict adherence to local and international regulations and laws regarding data privacy and protection.</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-3 text-center">
+                        <span class="text-arabic">لجنة مراجعة أخلاقية</span>
+                        <span class="text-english text-base">Ethical Review Board</span>
+                    </h4>
+                    <p class="text-gray-700 text-center text-sm">
+                        <span class="arabic">تشكيل لجنة مستقلة للمراجعة الأخلاقية لضمان أعلى مستويات النزاهة والمسؤولية.</span>
+                        <span class="english">Establishing an independent ethical review board to ensure the highest levels of integrity and accountability.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="roadmap" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-12">
+                <span class="text-arabic">خارطة طريق التطوير: مراحل تحقيق الريادة</span>
+                <span class="text-english text-lg">Development Roadmap: Stages to Achieve Leadership</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">لقد وضعنا خطة زمنية واضحة ومدروسة لتحقيق أهداف المشروع، من تطوير النموذج الأولي لمنتج المرحلة الأولى (مساعدة الذاكرة) وحتى التوسع الوطني والعالمي لمشروع الإدراك المشترك الأكبر، مع معالم رئيسية قابلة للقياس.</span>
+                <span class="text-english">We have laid out a clear and well-thought-out timeline to achieve project goals, from prototype development for the Phase 1 product (memory aid) to national and global expansion of the larger Shared Cognition project, with measurable key milestones.</span>
+            </p>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="border-r-4 border-blue-500 absolute h-full top-0 right-1"></div>
+                <ul class="space-y-12">
+                    <li class="mr-10">
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-blue-600">
+                                <span class="text-arabic">المرحلة 1 (الأشهر 1-12)</span>
+                                <span class="text-english text-sm">Phase 1 (Months 1-12)</span>
+                            </span>
+                            <h4 class="text-lg font-bold my-2">
+                                <span class="text-arabic">تطوير نظارات وتطبيق مساعدة الذاكرة (المنتج الأولي)</span>
+                                <span class="text-english text-base">Development of Memory Aid Glasses & App (Initial Product)</span>
+                            </h4>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic">إنشاء نموذج أولي وظيفي للنظارات الذكية وتطبيق المساعدة على الذاكرة، وبناء النواة الأولية لتقنية الذكاء الاصطناعي لجمع وتلخيص السياق، مع إثبات المفهوم وبدء اختبارات المستخدم. **الهدف هو إطلاق منتج قابل للبيع يخلق قيمة فورية ويحقق إيرادات لتمويل المراحل اللاحقة**.</span>
+                                <span class="english">Creating a functional smart glasses prototype and memory aid application, building the initial AI core for contextual capture and summarization, with concept validation and initial user testing. **The goal is to launch a marketable product that creates immediate value and generates revenue to fund subsequent phases**.</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mr-10">
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-blue-600">
+                                <span class="text-arabic">المرحلة 2 (الأشهر 13-36)</span>
+                                <span class="text-english text-sm">Phase 2 (Months 13-36)</span>
+                            </span>
+                            <h4 class="text-lg font-bold my-2">
+                                <span class="text-arabic">توسيع السوق وتحسين المنتج وتأسيس 'مهندس الصوت' و'المترجم الكوني'</span>
+                                <span class="text-english text-base">Market Expansion, Product Enhancement & 'Sound Engineer' / 'Universal Translator' Foundation</span>
+                            </h4>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic">توسيع نطاق بيع نظارات مساعدة الذاكرة، وتحسين المنتج بناءً على ملاحظات المستخدمين. وبالتوازي، سيتم بدء البحث والتطوير المكثف لـ 'مهندس الصوت' و'المترجم الكوني' الأعمق، **بتمويل مستدام من أرباح المنتج الأولي**، وتهيئة البنية التحتية لسحابة الإدراك المشترك.</span>
+                                <span class="english">Expanding the sales of memory aid glasses, and enhancing the product based on user feedback. Concurrently, intensive R&D for the deeper 'Sound Engineer' and 'Universal Translator' will commence, **sustainably funded by the initial product's profits**, and preparing the infrastructure for the Shared Cognition Cloud.</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mr-10">
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-blue-600">
+                                <span class="text-arabic">المرحلة 3 (الأشهر 37-60)</span>
+                                <span class="text-english text-sm">Phase 3 (Months 37-60)</span>
+                            </span>
+                            <h4 class="text-lg font-bold my-2">
+                                <span class="text-arabic">تأسيس سحابة الإدراك المشترك والبرامج التجريبية المتقدمة</span>
+                                <span class="text-english text-base">Establishing Shared Cognition Cloud & Advanced Pilot Programs</span>
+                            </h4>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic">بناء بنية تحتية آمنة وقابلة للتطوير لسحابة الإدراك المشترك. بدء جمع البيانات من النظارات المحسنة وتطبيق برامج تجريبية في قطاعات مختارة (تعليم، صناعة) لاختبار قدرات الإدراك الشاملة.</span>
+                                <span class="english">Building a secure, scalable infrastructure for the Shared Cognition Cloud. Initiating data collection from enhanced glasses and implementing pilot programs in selected sectors (education, industry) to test comprehensive cognition capabilities.</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mr-10">
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-blue-600">
+                                <span class="text-arabic">المرحلة 4 (من الشهر 61 فصاعدًا)</span>
+                                <span class="text-english text-sm">Phase 4 (Month 61 onwards)</span>
+                            </span>
+                            <h4 class="text-lg font-bold my-2">
+                                <span class="text-arabic">التوسع الوطني والعالمي وبناء الكفاءات</span>
+                                <span class="text-english text-base">National & Global Expansion & Capability Building</span>
+                            </h4>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic">إطلاق تطبيقات "سحابة الإدراك المشترك" على نطاق واسع، توسيع نطاق التطبيقات على المستوى الوطني والعالمي، وبناء جيل من المتخصصين الوطنيين في تكنولوجيا الإدراك.</span>
+                                <span class="english">Launching "Shared Cognition Cloud" applications on a wide scale, expanding national and global application scope, and building a generation of national specialists in cognition technology.</span>
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="team" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-10">
+                <span class="text-arabic">الفريق، الهيكل التنظيمي، والشراكات الاستراتيجية</span>
+                <span class="gradient-text text-lg">Team, Organizational Structure, & Strategic Partnerships</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">يضم مشروعنا فريقاً متعدد التخصصات من الخبراء، ملتزمين ببناء القدرات الوطنية والتعاون مع الجهات الأكاديمية والصناعية والحكومية لتحقيق أهدافنا الطموحة.</span>
+                <span class="text-english">Our project boasts a multidisciplinary team of experts, committed to building national capacities and collaborating with academic, industrial, and governmental entities to achieve our ambitious goals.</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-500">
+                    <h4 class="text-2xl font-bold mb-3">
+                        <span class="text-arabic">الفريق الأساسي</span>
+                        <span class="text-english text-base">Core Team</span>
+                    </h4>
+                    <p class="text-gray-700 mb-4">
+                        <span class="text-arabic">يجمع فريقنا بين الخبرات العالمية والمحلية في المجالات الحيوية التالية:</span>
+                        <span class="text-english">Our team combines global and local expertise in the following vital areas:</span>
+                    </p>
+                    <ul class="list-disc pr-6 space-y-4">
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">قائد علوم الأعصاب وواجهات الدماغ (Neuroscience & BCI Lead)</h5>
+                            <span class="text-arabic text-sm">
+                                مسؤول عن توجيه البحث العلمي في فهم الدماغ، وتصميم بروتوكولات تسجيل وتحليل الإشارات العصبية.
+                                <br>**المهارات:** علم الأعصاب، علم النفس المعرفي، فسيولوجيا الأعصاب، تصميم التجارب، تحليل بيانات EEG/fNIRS.
+                            </span>
+                            <h5 class="font-bold text-blue-700 text-english text-sm mt-1">Neuroscience & BCI Lead</h5>
+                            <span class="text-english text-xs">
+                                Responsible for guiding scientific research in brain understanding, and designing neural signal recording and analysis protocols.
+                                <br>**Skills:** Neuroscience, Cognitive Psychology, Neurophysiology, Experimental Design, EEG/fNIRS Data Analysis.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">مهندس الذكاء الاصطناعي والتعلم الآلي (AI/Machine Learning Engineer)</h5>
+                            <span class="text-arabic text-sm">
+                                يطور ويحسن خوارزميات الذكاء الاصطناعي للتعلم العميق، ومعالجة اللغة الطبيعية، والتعرف على الأنماط في البيانات المتعددة الوسائط (EEG, فيديو, صوت).
+                                <br>**المهارات:** تعلم عميق (Deep Learning)، شبكات عصبية (Neural Networks)، معالجة الإشارات، رؤية حاسوبية (Computer Vision)، معالجة اللغة الطبيعية (NLP)، Python/TensorFlow/PyTorch.
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">AI/Machine Learning Engineer</h5>
+                            <span class="text-english text-xs">
+                                Develops and optimizes AI algorithms for deep learning, natural language processing, and pattern recognition in multimodal data (EEG, video, audio).
+                                <br>**Skills:** Deep Learning, Neural Networks, Signal Processing, Computer Vision, NLP, Python/TensorFlow/PyTorch.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">مهندس الأجهزة القابلة للارتداء والمستشعرات (Wearable Hardware & Sensors Engineer)</h5>
+                            <span class="text-arabic text-sm">
+                                مسؤول عن تصميم وتطوير النظارات الذكية والمستشعرات المدمجة (EEG، الكاميرات، الميكروفونات)، وضمان تصغيرها وكفاءة طاقتها.
+                                <br>**المهارات:** تصميم الدوائر الإلكترونية، هندسة المستشعرات (MEMS)، تصميم الأجهزة القابلة للارتداء، هندسة المواد، البرمجة المضمنة (Embedded Programming).
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">Wearable Hardware & Sensors Engineer</h5>
+                            <span class="text-english text-xs">
+                                Responsible for designing and developing smart glasses and integrated sensors (EEG, cameras, microphones), ensuring miniaturization and power efficiency.
+                                <br>**Skills:** Circuit Design, Sensor Engineering (MEMS), Wearable Device Design, Materials Engineering, Embedded Programming.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">مهندس البرمجيات والبنية التحتية السحابية (Software & Cloud Infrastructure Engineer)</h5>
+                            <span class="text-arabic text-sm">
+                                يبني ويصون منصة "سحابة الإدراك المشترك"، ويضمن أمن البيانات، قابلية التوسع، وكفاءة معالجة البيانات الضخمة.
+                                <br>**المهارات:** هندسة برمجيات، تطوير سحابي (Cloud Development)، قواعد بيانات (Databases)، أمن البيانات (Data Security)، البنية التحتية ككود (IaC)، DevOps.
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">Software & Cloud Infrastructure Engineer</h5>
+                            <span class="text-english text-xs">
+                                Builds and maintains the "Shared Cognition Cloud" platform, ensuring data security, scalability, and efficient big data processing.
+                                <br>**Skills:** Software Engineering, Cloud Development, Databases, Data Security, Infrastructure as Code (IaC), DevOps.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">مصمم تجربة المستخدم وواجهة المستخدم (UI/UX Designer)</h5>
+                            <span class="text-arabic text-sm">
+                                مسؤول عن تصميم تجربة المستخدم البديهية والفعالة، وتصور البيانات المعقدة بطرق سهلة الفهم وجذابة بصرياً.
+                                <br>**المهارات:** تصميم UI/UX، التصميم التفاعلي (Interaction Design)، تصور البيانات (Data Visualization)، البحث عن المستخدم، تصميم الواجهات الرسومية (GUI).
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">UI/UX Designer</h5>
+                            <span class="text-english text-xs">
+                                Responsible for designing intuitive and effective user experiences, and visually attractive and easy-to-understand complex data visualizations.
+                                <br>**Skills:** UI/UX Design, Interaction Design, Data Visualization, User Research, Graphical User Interface (GUI) Design.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">أخصائي الأخلاقيات والامتثال التنظيمي (Ethicist & Regulatory Compliance Specialist)</h5>
+                            <span class="text-arabic text-sm">
+                                يضمن أن جميع جوانب المشروع تلتزم بالمعايير الأخلاقية، وخصوصية البيانات، واللوائح القانونية المحلية والدولية، خاصة في التعامل مع البيانات العصبية الحساسة.
+                                <br>**المهارات:** أخلاقيات الذكاء الاصطناعي، قانون البيانات، حوكمة البيانات، الامتثال التنظيمي، تقييم المخاطر الأخلاقية.
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">Ethicist & Regulatory Compliance Specialist</h5>
+                            <span class="text-english text-xs">
+                                Ensures all project aspects adhere to ethical standards, data privacy, and local and international legal regulations, especially concerning sensitive neural data.
+                                <br>**Skills:** AI Ethics, Data Law, Data Governance, Regulatory Compliance, Ethical Risk Assessment.
+                            </span>
+                        </li>
+                        <li>
+                            <h5 class="font-bold text-blue-700 text-arabic">مدير المشروع والاستراتيجي (Project Manager & Strategist)</h5>
+                            <span class="text-arabic text-sm">
+                                يقود التخطيط، التنفيذ، والمراقبة للمشروع، ويطور الاستراتيجيات لضمان تحقيق الأهداف الوطنية والمالية.
+                                <br>**المهارات:** إدارة المشاريع (Agile/Scrum)، التخطيط الاستراتيجي، إدارة المخاطر، تطوير الأعمال، التواصل الفعال، القيادة.
+                            </span>
+                             <h5 class="font-bold text-blue-700 text-english text-sm mt-1">Project Manager & Strategist</h5>
+                            <span class="text-english text-xs">
+                                Leads project planning, execution, and monitoring, and develops strategies to ensure the achievement of national and financial objectives.
+                                <br>**Skills:** Project Management (Agile/Scrum), Strategic Planning, Risk Management, Business Development, Effective Communication, Leadership.
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 bg-blue-50 rounded-lg shadow-inner p-8 text-center max-w-4xl mx-auto">
+                <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    <span class="text-arabic">بناء القدرات الوطنية</span>
+                    <span class="text-english text-lg text-blue-700">Building National Capabilities</span>
+                </h4>
+                <p class="text-blue-700 text-lg">
+                    <span class="text-arabic">نلتزم بتدريب وتأهيل الكوادر الوطنية في مجالات الذكاء الاصطناعي وعلوم الأعصاب والهندسة المتقدمة، لخلق جيل من رواد التكنولوجيا القادرين على قيادة مستقبل دولتنا.</span>
+                    <span class="text-english">We are committed to training and qualifying national cadres in AI, neuroscience, and advanced engineering, to create a generation of technology pioneers capable of leading our nation's future.</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="investment" class="my-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-12">
+                <span class="text-arabic">طلب الاستثمار ودعوة للعمل: استثمار استراتيجي لمنتج رائد ورؤية مستقبلية</span>
+                <span class="text-english text-lg">Investment Request & Call to Action: Strategic Investment for a Leading Product & Future Vision</span>
+            </h3>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                <span class="text-arabic">نسعى للحصول على استثمار استراتيجي يدعم المرحلة الأولى من مشروعنا: تطوير نظارات وتطبيق مساعدة الذاكرة الذكية. هذا المنتج سيحقق إيرادات فورية ومستدامة، والتي سيتم تخصيص جزء كبير منها لتمويل البحث والتطوير اللازم لتحقيق الرؤية الكبرى لـ 'الإدراك المشترك' وتطبيقاته التحويلية.</span>
+                <span class="text-english">We seek strategic investment to support Phase 1 of our project: the development of smart memory aid glasses and an application. This product will generate immediate and sustainable revenues, a significant portion of which will be allocated to fund the necessary R&D to achieve the grand vision of 'Shared Cognition' and its transformative applications.</span>
+            </p>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">
+                        <span class="text-arabic">تخصيص الاستثمار المقترح</span>
+                        <span class="text-english text-base">Proposed Investment Allocation</span>
+                    </h4>
+                     <div class="chart-container">
+                        <canvas id="investmentAllocationChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-gray-700">
+                    <p class="mb-4">
+                        <span class="text-arabic">الاستثمار المقترح سيركز في البداية على تطوير وإنتاج وتوسيع سوق منتج المرحلة الأولى.</span><br>
+                        <span class="text-english">The proposed investment will initially focus on the development, production, and market expansion of the Phase 1 product.</span>
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold ml-2 text-arabic">•</span> <span class="text-arabic"><strong>البحث والتطوير للمنتج الأولي (45%):</strong> لتمويل التحسين المستمر لتقنيات النظارة الأساسية، خوارزميات تلخيص السياق، واجهة المستخدم لتطبيق الذاكرة.</span><br>
+                            <span class="text-blue-500 font-bold mr-2 text-english">•</span> <span class="text-english text-sm"><strong>R&D for Initial Product (45%):</strong> To fund continuous enhancement of core glasses technologies, contextual summarization algorithms, and the memory app's user interface.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold ml-2 text-arabic">•</span> <span class="text-arabic"><strong>تطوير وإنتاج الأجهزة (25%):</strong> لدعم الانتقال من النموذج الأولي لنظارات مساعدة الذاكرة إلى تصميم جاهز للإنتاج على نطاق واسع وتسويقها.</span><br>
+                            <span class="text-blue-500 font-bold mr-2 text-english">•</span> <span class="text-english text-sm"><strong>Hardware Development & Production (25%):</strong> To support the transition from prototype memory aid glasses to a mass production-ready design and marketing.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold ml-2 text-arabic">•</span> <span class="text-arabic"><strong>التسويق والمبيعات (15%):</strong> لاختراق السوق بسرعة وفعالية بمنتج مساعدة الذاكرة، مما يضمن تدفق الإيرادات لتمويل المراحل اللاحقة.</span><br>
+                            <span class="text-blue-500 font-bold mr-2 text-english">•</span> <span class="text-english text-sm"><strong>Marketing & Sales (15%):</strong> To rapidly and effectively penetrate the market with the memory aid product, ensuring revenue flow to fund subsequent phases.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold ml-2 text-arabic">•</span> <span class="text-arabic"><strong>بناء الفريق والعمليات (10%):</strong> لاستقطاب أفضل المواهب وتدريب الكوادر الوطنية لتطوير المنتج الأولي، وبناء فريق إداري وتشغيلي قوي.</span><br>
+                            <span class="text-blue-500 font-bold mr-2 text-english">•</span> <span class="text-english text-sm"><strong>Team & Operations (10%):</strong> For attracting top talent and training national cadres for initial product development, and building a strong management and operational team.</span>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-blue-500 font-bold ml-2 text-arabic">•</span> <span class="text-arabic"><strong>التنظيم والشراكات (5%):</strong> لتغطية تكاليف الامتثال التنظيمي وتطوير الشراكات الاستراتيجية مع الجهات المحلية والدولية للمنتج الأولي.</span><br>
+                            <span class="text-blue-500 font-bold mr-2 text-english">•</span> <span class="text-english text-sm"><strong>Regulation & Partnerships (5%):</strong> To cover regulatory compliance costs and develop strategic partnerships with local and international entities for the initial product.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 bg-blue-50 rounded-lg shadow-inner p-8 text-center max-w-4xl mx-auto">
+                <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    <span class="text-arabic">القيمة الاستراتيجية للاستثمار:</span>
+                    <span class="text-english text-lg text-blue-700">Strategic Value of Investment:</span>
+                </h4>
+                <ul class="list-disc pr-6 space-y-2 text-blue-700 text-lg">
+                    <li>
+                        <span class="text-arabic">**حل مشكلة اجتماعية ملحة وعائد إنساني فوري:** توفير دعم حيوي لملايين مرضى الزهايمر وكبار السن، وتحسين جودة حياة الأفراد الذين يعانون من النسيان اليومي، مما يمثل استثماراً مباشراً في الكرامة الإنسانية.</span>
+                        <span class="text-english">**Addressing an Urgent Social Problem & Immediate Human Return:** Providing vital support to millions of Alzheimer's patients and seniors, and improving the quality of life for individuals experiencing daily memory issues, representing a direct investment in human dignity.</span>
+                    </li>
+                    <li>
+                        <span class="text-arabic">**عائد مالي فوري ومستدام:** المنتج الأولي سيحقق إيرادات تضمن تمويلاً ذاتياً مستداماً للمراحل اللاحقة من مشروع الإدراك المشترك الأكبر، مما يقلل المخاطر التمويلية طويلة الأجل.</span>
+                        <span class="text-english">**Immediate and Sustainable Financial Return:** The initial product will generate revenues that ensure self-sustaining funding for the subsequent phases of the larger Shared Cognition project, reducing long-term funding risks.</span>
+                    </li>
+                    <li>
+                        <span class="text-arabic">**الريادة الوطنية في التكنولوجيا:** وضع الدولة كقائد عالمي في تقنيات الإدراك والذكاء الاصطناعي، مع منتج ذي سوق عالمي قابل للنمو والتوسع.</span>
+                        <span class="text-english">**National Leadership in Technology:** Positioning the nation as a global leader in cognition and AI technologies, with a product targeting a global and expandable market.</span>
+                    </li>
+                    <li>
+                        <span class="text-arabic">**التنويع الاقتصادي وبناء صناعات معرفية:** بناء صناعة جديدة قائمة على المعرفة والمنتجات الاستهلاكية المبتكرة، تقلل الاعتماد على المصادر التقليدية وتعزز الاقتصاد المعرفي.</span>
+                        <span class="text-english">**Economic Diversification & Building Knowledge Industries:** Building a new knowledge-based and innovative consumer product industry, reducing reliance on traditional sources and fostering the knowledge economy.</span>
+                    </li>
+                    <li>
+                        <span class="text-arabic">**تنمية رأس المال البشري:** تعزيز قدرات المواطنين في التعليم، التدريب، والصحة، وخلق فرص عمل نوعية في مجالات تكنولوجية متقدمة، مع توطين المعرفة والخبرات.</span>
+                        <span class="text-english">**Human Capital Development:** Enhancing citizens' capabilities in education, training, and healthcare, and creating quality job opportunities in advanced technological fields, along with knowledge and expertise localization.</span>
+                    </li>
+                </ul>
+                <p class="text-blue-700 text-xl font-bold mt-6">
+                    <span class="text-arabic">ندعوكم لتكونوا شركاء في إطلاق منتج رائد يخدم المجتمع، ويمهد الطريق لبناء مستقبل الإدراك البشري وقيادة دولتنا نحو آفاق جديدة من التميز والازدهار.</span>
+                    <span class="text-english">We invite you to be partners in launching a pioneering product that serves society and paves the way for building the future of human cognition and leading our nation towards new horizons of excellence and prosperity.</span>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-6 mt-12">
+        <p>
+            <span class="text-arabic">&copy; 2025 مشروع الإدراك المشترك. جميع الحقوق محفوظة.</span>
+            <span class="text-english text-sm text-gray-400">&copy; 2025 Shared Cognition Project. All rights reserved.</span>
+        </p>
+        <p class="text-sm text-gray-400 mt-2">
+            <span class="text-arabic">استثمار في مستقبل القدرة البشرية والريادة الوطنية.</span>
+            <span class="text-english">Investing in the future of human capability and national leadership.</span>
+        </p>
+    </footer>
+
+    <script>
+        const chartDataLabels = {
+            marketGrowth: {
+                ar: ['2023', '2025', '2027', '2029', '2031', '2033'],
+                en: ['2023', '2025', '2027', '2029', '2031', '2033'],
+                labelAr: 'حجم سوق واجهات الدماغ (مليار دولار)',
+                labelEn: 'BCI Market Size (Billion $)',
+                yAxisAr: 'مليار دولار أمريكي',
+                yAxisEn: 'USD Billion'
+            },
+            marketShare: {
+                ar: ['الرعاية الصحية', 'القطاعات غير الطبية (الترفيه، التعليم، إلخ)'],
+                en: ['Healthcare', 'Non-Medical Sectors (Entertainment, Education, etc.)']
+            },
+            investmentAllocation: {
+                ar: ['البحث والتطوير للمنتج الأولي', 'تطوير وإنتاج الأجهزة', 'التسويق والمبيعات', 'بناء الفريق والعمليات', 'التنظيم والشراكات'],
+                en: ['R&D for Initial Product', 'Hardware Dev & Production', 'Marketing & Sales', 'Team & Operations', 'Regulation & Partnerships']
+            }
+        };
+
+        const chartInstances = {};
+
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            const maxLen = 16;
+            if (label.length <= maxLen) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).length > maxLen && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = currentLine ? currentLine + ' ' + word : word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        };
+        
+        const brilliantBlues = ['#0052D4', '#4364F7', '#65C7F7', '#9CECFB', '#C4E0E5'];
+
+        function createCharts(lang) {
+            // Market Growth Chart
+            const marketGrowthCanvas = document.getElementById('marketGrowthChart');
+            if (marketGrowthCanvas) {
+                const marketGrowthCtx = marketGrowthCanvas.getContext('2d');
+                if (chartInstances.marketGrowth) { chartInstances.marketGrowth.destroy(); }
+                chartInstances.marketGrowth = new Chart(marketGrowthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: chartDataLabels.marketGrowth[lang],
+                        datasets: [{
+                            label: chartDataLabels.marketGrowth[`label${lang === 'ar' ? 'Ar' : 'En'}`],
+                            data: [2.05, 3.1, 4.5, 6.2, 8.5, 10.65],
+                            borderColor: brilliantBlues[0],
+                            backgroundColor: 'rgba(0, 82, 212, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...tooltipCallback,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: chartDataLabels.marketGrowth[`yAxis${lang === 'ar' ? 'Ar' : 'En'}`]
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                console.warn("Market Growth Chart canvas not found!");
+            }
+
+
+            // Market Share Chart
+            // Ensure the canvas exists before trying to get its context
+            const marketShareCanvas = document.getElementById('marketShareChart');
+            if (marketShareCanvas) {
+                const marketShareCtx = marketShareCanvas.getContext('2d');
+                if (chartInstances.marketShare) { chartInstances.marketShare.destroy(); }
+                chartInstances.marketShare = new Chart(marketShareCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: chartDataLabels.marketShare[lang].map(wrapLabel),
+                        datasets: [{
+                            data: [63.3, 36.7],
+                            backgroundColor: [brilliantBlues[1], brilliantBlues[3]],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...tooltipCallback,
+                        plugins: {
+                            ...tooltipCallback.plugins,
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            } else {
+                console.warn("Market Share Chart canvas not found!");
+            }
+
+            // Investment Allocation Chart
+            const investmentAllocationCanvas = document.getElementById('investmentAllocationChart');
+            if (investmentAllocationCanvas) {
+                const investmentAllocationCtx = investmentAllocationCanvas.getContext('2d');
+                if (chartInstances.investmentAllocation) { chartInstances.investmentAllocation.destroy(); }
+                chartInstances.investmentAllocation = new Chart(investmentAllocationCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: chartDataLabels.investmentAllocation[lang].map(wrapLabel),
+                        datasets: [{
+                            label: lang === 'ar' ? 'تخصيص الاستثمار' : 'Investment Allocation',
+                            data: [45, 25, 15, 10, 5],
+                            backgroundColor: brilliantBlues,
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...tooltipCallback,
+                         plugins: {
+                            ...tooltipCallback.plugins,
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            } else {
+                console.warn("Investment Allocation Chart canvas not found!");
+            }
+        }
+
+        function setLanguage(lang) {
+            document.body.dataset.lang = lang;
+            localStorage.setItem('preferredLang', lang);
+
+            if (lang === 'ar') {
+                document.body.dir = 'rtl';
+                document.body.style.textAlign = 'right';
+                document.getElementById('lang-ar-btn').classList.add('bg-blue-600', 'text-white');
+                document.getElementById('lang-ar-btn').classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('lang-en-btn').classList.remove('bg-blue-600', 'text-white');
+                document.getElementById('lang-en-btn').classList.add('bg-gray-200', 'text-gray-700');
+            } else {
+                document.body.dir = 'ltr';
+                document.body.style.textAlign = 'left';
+                document.getElementById('lang-en-btn').classList.add('bg-blue-600', 'text-white');
+                document.getElementById('lang-en-btn').classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('lang-ar-btn').classList.remove('bg-blue-600', 'text-white');
+                document.getElementById('lang-ar-btn').classList.add('bg-gray-200', 'text-gray-700');
+            }
+            createCharts(lang);
+        }
+
+        document.getElementById('lang-ar-btn').addEventListener('click', () => setLanguage('ar'));
+        document.getElementById('lang-en-btn').addEventListener('click', () => setLanguage('en'));
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'ar'; // Default to Arabic
+            setLanguage(savedLang);
+        });
+    </script>
+
+</body>
+</html>
